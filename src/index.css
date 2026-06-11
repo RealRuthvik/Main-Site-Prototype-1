@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+html {
+  
+  overflow-y: scroll;
+  background-color: #4c8c59; 
+}
+
+body {
+  margin: 0;
+  
+}
+
+@keyframes smoothFade {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-smooth-fade {
+  animation: smoothFade 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+
+@keyframes wiggleBg {
+  0% { background-position: 0px center; }
+  100% { background-position: 20px center; }
+}
+
+.bg-wave {
+  background-image: url("data:image/svg+xml,%3Csvg width='20' height='6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 3 Q 5 0 10 3 T 20 3' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 20px 6px;
+}
+
+.animate-wiggle-bg {
+  animation: wiggleBg 0.6s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+
+.animate-marquee {
+  animation: marquee 15s linear infinite;
+  animation-play-state: running;
+}
+
+
+@media (min-width: 1024px) {
+  .animate-marquee {
+    animation-play-state: paused;
+  }
+  .group:hover .animate-marquee {
+    animation-play-state: running;
+  }
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  
+  scrollbar-width: none;  
+}
